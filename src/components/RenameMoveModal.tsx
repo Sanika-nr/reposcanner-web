@@ -112,7 +112,7 @@ export const MoveFolderModal: React.FC<MoveFolderModalProps> = ({ doc, folders, 
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition-all ${
                   active
-                    ? 'bg-brand-50 dark:bg-brand-950/50 border-brand-300 dark:border-brand-700 text-brand-700 dark:text-brand-300'
+                    ? 'bg-brand-50 dark:bg-[#272D53] border-brand-300 dark:border-[#5D5AD6] text-brand-700 dark:text-[#C7CDFF]'
                     : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                 }`}
               >

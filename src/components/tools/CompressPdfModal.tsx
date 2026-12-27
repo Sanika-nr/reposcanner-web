@@ -168,7 +168,7 @@ export const CompressPdfModal: React.FC<CompressPdfModalProps> = ({
                       onClick={() => handleSelectSource(doc.pdfBlob, doc.title)}
                       className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all ${
                         active
-                          ? 'bg-brand-50 dark:bg-brand-950/50 border-brand-400 dark:border-brand-600'
+                          ? 'bg-brand-50 dark:bg-[#272D53] border-brand-400 dark:border-[#5D5AD6]'
                           : 'bg-slate-50/70 dark:bg-[#14192D]/60 border-[#E2E8F0] dark:border-[#2A334A] hover:border-brand-300'
                       }`}
                     >
@@ -219,7 +219,7 @@ export const CompressPdfModal: React.FC<CompressPdfModalProps> = ({
                   }}
                   className={`p-3 rounded-xl border-2 text-left transition-all ${
                     quality === preset.id
-                      ? 'border-brand-600 bg-brand-50 dark:bg-brand-950/50'
+                      ? 'border-brand-600 bg-brand-50 dark:bg-[#272D53] dark:border-[#98A2FF]'
                       : 'border-[#E2E8F0] dark:border-[#2A334A] hover:border-brand-300'
                   }`}
                 >
