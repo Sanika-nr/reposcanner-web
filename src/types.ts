@@ -1,4 +1,4 @@
-export type FilterType = 'magic' | 'color' | 'bw' | 'original';
+export type FilterType = 'magic' | 'super' | 'color' | 'bw' | 'gray' | 'original';
 
 export type SortOption = 'newest' | 'oldest' | 'name' | 'pages';
 

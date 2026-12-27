@@ -363,11 +363,16 @@ export async function applyScanFilter(
       const data = imageData.data;
       const { width, height } = imageData;
 
-      if (filter === 'magic') {
+      if (filter === 'magic' || filter === 'super') {
         // Illumination / shadow leveling so gray/shaded paper becomes pure white (#FFFFFF)
         const { bg, sw, sh } = buildIlluminationMap(data, width, height);
         const sxRatio = (sw - 1) / Math.max(1, width - 1);
         const syRatio = (sh - 1) / Math.max(1, height - 1);
+        const isSuper = filter === 'super';
+        const whiteKnee = isSuper ? 204 : 216;
+        const whiteSpan = isSuper ? 24 : 28;
+        const contrastMult = isSuper ? 1.32 : 1.2;
+        const satBoost = isSuper ? 1.3 : 1.24;
 
         for (let y = 0; y < height; y++) {
           const sy = y * syRatio;
@@ -385,7 +390,7 @@ export async function applyScanFilter(
 
             const top = bg[row0 + x0] * (1 - fx) + bg[row0 + x1] * fx;
             const bot = bg[row1 + x0] * (1 - fx) + bg[row1 + x1] * fx;
-            const localBg = Math.max(95, top * (1 - fy) + bot * fy);
+            const localBg = Math.max(92, top * (1 - fy) + bot * fy);
 
             const i = (y * width + x) * 4;
             // Normalize against local paper brightness
@@ -395,22 +400,20 @@ export async function applyScanFilter(
 
             // Clip near-white speckle noise to crisp #FFFFFF and deepen dark ink
             const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-            if (lum > 218) {
-              // Soft knee to pure white
-              const t = Math.min(1, (lum - 218) / 28);
+            if (lum > whiteKnee) {
+              const t = Math.min(1, (lum - whiteKnee) / whiteSpan);
               r = r + (255 - r) * t;
               g = g + (255 - g) * t;
               b = b + (255 - b) * t;
             } else {
               // High-contrast ink curve + saturation boost for charts/stamps/colored pens
-              const factor = lum < 110 ? 0.82 : 1.04;
-              r = (r - 128) * 1.18 + 128 * factor;
-              g = (g - 128) * 1.18 + 128 * factor;
-              b = (b - 128) * 1.18 + 128 * factor;
+              const factor = lum < 115 ? (isSuper ? 0.72 : 0.8) : 1.05;
+              r = (r - 128) * contrastMult + 128 * factor;
+              g = (g - 128) * contrastMult + 128 * factor;
+              b = (b - 128) * contrastMult + 128 * factor;
 
               // Subtle saturation lift for ink/highlights
               const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-              const satBoost = 1.24;
               r = gray + (r - gray) * satBoost;
               g = gray + (g - gray) * satBoost;
               b = gray + (b - gray) * satBoost;
@@ -421,7 +424,7 @@ export async function applyScanFilter(
             data[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
           }
         }
-        applySubtleSharpen(imageData, 0.42);
+        applySubtleSharpen(imageData, isSuper ? 0.52 : 0.42);
       } else if (filter === 'color') {
         // Vivid colors with brightened white paper background
         for (let i = 0; i < data.length; i += 4) {
@@ -452,6 +455,18 @@ export async function applyScanFilter(
           data[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
         }
         applySubtleSharpen(imageData, 0.22);
+      } else if (filter === 'gray') {
+        // Balanced archival grayscale preserving photo gradients and fine shading
+        for (let i = 0; i < data.length; i += 4) {
+          const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          let v = (lum - 16) * 1.12;
+          if (v > 235) v = 255;
+          const out = v < 0 ? 0 : v > 255 ? 255 : v;
+          data[i] = out;
+          data[i + 1] = out;
+          data[i + 2] = out;
+        }
+        applySubtleSharpen(imageData, 0.2);
       } else if (filter === 'bw') {
         // High-contrast grayscale with illumination leveling for ultra-clean text
         const { bg, sw, sh } = buildIlluminationMap(data, width, height);
@@ -604,4 +619,26 @@ export async function renderTextNoteImage(title: string, text: string): Promise<
   const blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
   const url = URL.createObjectURL(blob);
   return { blob, url, width, height };
+}
+
+/**
+ * Rotate an image blob 90 degrees clockwise.
+ */
+export async function rotateBlob90(source: Blob | string): Promise<{ blob: Blob; width: number; height: number }> {
+  const { img, revoke } = await loadImage(source);
+  try {
+    const sw = img.naturalWidth || img.width;
+    const sh = img.naturalHeight || img.height;
+    const canvas = document.createElement('canvas');
+    canvas.width = sh;
+    canvas.height = sw;
+    const ctx = canvas.getContext('2d')!;
+    ctx.translate(sh, 0);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(img, 0, 0, sw, sh);
+    const blob = await canvasToBlob(canvas, 'image/jpeg', 0.94);
+    return { blob, width: sh, height: sw };
+  } finally {
+    revoke?.();
+  }
 }

@@ -21,21 +21,33 @@ export const FOLDER_COLOR_PALETTE = [
 export const FILTER_OPTIONS: { id: FilterType; label: string; shortLabel: string; description: string }[] = [
   {
     id: 'magic',
-    label: 'Magic Enhance',
-    shortLabel: 'Magic',
-    description: 'Shadow leveling, crisp white paper & sharp ink',
+    label: 'Magic AI',
+    shortLabel: 'Magic AI',
+    description: 'Auto shadow removal, pure white paper & crisp ink',
+  },
+  {
+    id: 'super',
+    label: 'Super Clear',
+    shortLabel: 'Super',
+    description: 'Ultra-bright office scan with bold readable text',
   },
   {
     id: 'color',
     label: 'Crisp Color',
     shortLabel: 'Color',
-    description: 'Vivid colors with brightened background',
+    description: 'Vivid colors with brightened white background',
   },
   {
     id: 'bw',
-    label: 'B&W Document',
+    label: 'B&W Pro',
     shortLabel: 'B&W',
-    description: 'High-contrast grayscale for clean text',
+    description: 'High-contrast black & white for clean documents',
+  },
+  {
+    id: 'gray',
+    label: 'Soft Gray',
+    shortLabel: 'Gray',
+    description: 'Balanced archival grayscale preserving shading',
   },
   {
     id: 'original',

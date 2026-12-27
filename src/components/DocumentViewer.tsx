@@ -206,7 +206,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
       {/* Main Viewer Canvas */}
       <div className="flex-1 min-h-0 relative overflow-y-auto bg-slate-100/90 dark:bg-slate-950/80 p-4 md:p-8">
         {filtering && (
-          <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex flex-col items-center justify-center gap-2 text-white">
+          <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-white">
             <Loader2 className="w-8 h-8 animate-spin text-cyanaccent-400" />
             <span className="text-xs font-semibold">Re-enhancing pages...</span>
           </div>

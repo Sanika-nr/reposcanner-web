@@ -203,8 +203,8 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
         <main className="flex-1 min-w-0 pb-24 md:pb-12">{children}</main>
       </div>
 
-      {/* Mobile Bottom Navigation Bar — exact match to RepoScanner Android */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#14192D]/98 backdrop-blur-md border-t border-slate-200/80 dark:border-[#1F273E] pb-safe">
+      {/* Mobile Bottom Navigation Bar — strictly follows active Light / Dark theme */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-[#14192D] border-t border-slate-200 dark:border-[#232B42] pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)] transition-colors duration-200">
         <div className="grid grid-cols-3 h-[70px] max-w-md mx-auto">
           <button
             type="button"
@@ -236,7 +236,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
             onClick={onOpenScan}
             className="flex flex-col items-center justify-center gap-1 transition-transform active:scale-95"
           >
-            <span className="w-16 h-8 rounded-full bg-[#98A2FF] text-[#0F1322] flex items-center justify-center shadow-sm">
+            <span className="w-16 h-8 rounded-full bg-[#3D399C] text-white dark:bg-[#98A2FF] dark:text-[#0F1322] flex items-center justify-center shadow-sm transition-colors">
               <ScanDocIcon className="w-[19px] h-[19px]" />
             </span>
             <span className="text-[11px] font-semibold text-[#3D399C] dark:text-[#98A2FF]">Scan</span>

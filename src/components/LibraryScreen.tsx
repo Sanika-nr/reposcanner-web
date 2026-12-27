@@ -3,7 +3,6 @@ import {
   Search,
   Plus,
   FileUp,
-  CreditCard,
   FolderOpen,
   X,
 } from 'lucide-react';
@@ -25,7 +24,6 @@ interface LibraryScreenProps {
   onNewFolder: () => void;
   onNewScan: () => void;
   onQuickImport: () => void;
-  onQuickIdCard: () => void;
   onOpenDoc: (doc: DocumentItem) => void;
   onRenameDoc: (doc: DocumentItem) => void;
   onMoveDoc: (doc: DocumentItem) => void;
@@ -46,7 +44,6 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
   onNewFolder,
   onNewScan,
   onQuickImport,
-  onQuickIdCard,
   onOpenDoc,
   onRenameDoc,
   onMoveDoc,
@@ -193,14 +190,6 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             >
               <FileUp className="w-4 h-4" />
               Import Files
-            </button>
-            <button
-              type="button"
-              onClick={onQuickIdCard}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[16px] bg-[#193A49]/10 dark:bg-[#193A49] hover:bg-[#193A49]/20 dark:hover:bg-[#1E4759] text-[#0284C7] dark:text-[#22C3E6] text-sm font-semibold transition-colors"
-            >
-              <CreditCard className="w-4 h-4" />
-              ID Card
             </button>
           </div>
         </div>

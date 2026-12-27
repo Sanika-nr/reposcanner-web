@@ -130,7 +130,6 @@ export const CompressPdfModal: React.FC<CompressPdfModalProps> = ({
             </span>
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">Compress PDF</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Shrink file size directly in the browser</p>
             </div>
           </div>
           <button

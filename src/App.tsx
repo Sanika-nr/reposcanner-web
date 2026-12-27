@@ -276,7 +276,6 @@ export const App: React.FC = () => {
             onNewFolder={() => setActiveModal('newFolder')}
             onNewScan={() => setActiveModal('scanner')}
             onQuickImport={handleTriggerImport}
-            onQuickIdCard={() => setActiveModal('idcard')}
             onOpenDoc={(doc) => setOpenDocId(doc.id)}
             onRenameDoc={setRenamingDoc}
             onMoveDoc={setMovingDoc}
@@ -297,7 +296,7 @@ export const App: React.FC = () => {
 
       {/* Importing overlay */}
       {importing && (
-        <div className="fixed inset-0 z-[85] bg-slate-900/50 backdrop-blur-xs flex flex-col items-center justify-center gap-3 text-white animate-fade-in">
+        <div className="fixed inset-0 z-[85] bg-slate-900/50 backdrop-blur-sm flex flex-col items-center justify-center gap-3 text-white animate-fade-in">
           <div className="px-6 py-5 rounded-2xl bg-slate-900/90 border border-slate-700 flex items-center gap-3 shadow-2xl">
             <Loader2 className="w-6 h-6 text-cyanaccent-400 animate-spin" />
             <div>
